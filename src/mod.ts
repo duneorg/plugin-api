@@ -87,13 +87,16 @@ export { ADMIN_ROLE_RANK, highestAdminRole, type Role } from "./roles.ts";
 export const PLUGIN_API_VERSION = "1.3";
 
 /**
- * The oldest `@dune/core` that implements everything in this version of the
- * contract. A plugin sets `DunePlugin.requiresCore` to it; core refuses the
- * plugin on anything older. It is raised in any release that adds something
- * core must provide (a required member, a new service), and left alone for a
- * release that only adds types, helpers or optional fields.
+ * The oldest `@dune/core` that implements the 1.3 contract. Stays `"0.37.0"` for
+ * every 1.x release.
+ *
+ * A plugin depends on this package by range, so it reads the constant of
+ * whichever version is installed, not of the one it was built against. Raising
+ * it would make core skip already published plugins that set `requiresCore` to
+ * it. A plugin that uses something newer declares its own literal, e.g.
+ * `requiresCore: "0.37.2"`.
  */
-export const MIN_CORE_VERSION = "0.37.2";
+export const MIN_CORE_VERSION = "0.37.0";
 export type {
   ContentDiff,
   ContentRevision,

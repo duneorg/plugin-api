@@ -2,14 +2,18 @@
 
 ## Unreleased
 
-Lets a plugin's own routes identify the editor (duneorg/dune#176). Needs
-`@dune/core` 0.37.2.
+Lets a plugin's own routes identify the editor (duneorg/dune#176).
+`resolveEditor` needs a `@dune/core` newer than 0.37.1: a plugin that calls it
+sets `requiresCore: "0.37.2"`.
 
 - `PluginRuntime.resolveEditor(req)` and the `PluginEditorResolution` type. A
   new required member: code that builds or mocks a `PluginRuntime` must add it.
 - `ResponseTransformContext.page.draft`: set on an unpublished page shown to an
   editor (duneorg/dune#178).
-- `MIN_CORE_VERSION` is `"0.37.2"`.
+- `MIN_CORE_VERSION` stays `"0.37.0"`, for all of 1.x. A plugin reads the
+  constant of whichever version is installed, so raising it would make core skip
+  published plugins that use it (`@dune/plugin-admin` 5.0.0). This replaces the
+  1.3.0 advice to always set `requiresCore` to it.
 
 ## 1.3.0 (2026-11-14)
 
