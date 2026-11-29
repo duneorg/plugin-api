@@ -7,6 +7,8 @@ Lets a plugin's own routes identify the editor (duneorg/dune#176). Needs
 
 - `PluginRuntime.resolveEditor(req)` and the `PluginEditorResolution` type. A
   new required member: code that builds or mocks a `PluginRuntime` must add it.
+- `ResponseTransformContext.page.draft`: set on an unpublished page shown to an
+  editor (duneorg/dune#178).
 - `MIN_CORE_VERSION` is `"0.37.2"`.
 
 ## 1.3.0 (2026-11-14)

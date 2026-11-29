@@ -243,6 +243,12 @@ export interface ResponseTransformContext {
     route: string;
     title: string | null;
     template: string;
+    /**
+     * Set when the page is unpublished and shown to an editor as a draft.
+     *
+     * @since 1.4.0
+     */
+    draft?: boolean;
   } | null;
   /**
    * What plugins provide, as `MountApi.capabilities` offers it: slots such as
