@@ -34,6 +34,7 @@ export type {
   EditorIdentity,
   InlineEditManager,
   InlineEditRequestContext,
+  PluginEditorResolution,
 } from "./inline-edit.ts";
 export type {
   ContentFormat,
@@ -92,7 +93,7 @@ export const PLUGIN_API_VERSION = "1.3";
  * core must provide (a required member, a new service), and left alone for a
  * release that only adds types, helpers or optional fields.
  */
-export const MIN_CORE_VERSION = "0.37.0";
+export const MIN_CORE_VERSION = "0.37.2";
 export type {
   ContentDiff,
   ContentRevision,

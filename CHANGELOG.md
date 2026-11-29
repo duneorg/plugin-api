@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+Lets a plugin's own routes identify the editor (duneorg/dune#176). Needs
+`@dune/core` 0.37.2.
+
+- `PluginRuntime.resolveEditor(req)` and the `PluginEditorResolution` type. A
+  new required member: code that builds or mocks a `PluginRuntime` must add it.
+- `MIN_CORE_VERSION` is `"0.37.2"`.
+
 ## 1.3.0 (2026-11-14)
 
 Closes the gap between a plugin and the core it runs on (duneorg/dune#161).
