@@ -317,6 +317,10 @@ export interface PluginRuntime {
    * `pages.update` with the result's `can()`. Only available while the site is
    * served; during `mount()` and in tools that only bootstrap, it answers 401.
    *
+   * GET, HEAD and OPTIONS requests are not origin-checked. A WebSocket upgrade
+   * is a GET, so a route that authenticates one with this must compare the
+   * `Origin` header with its own host itself.
+   *
    * Core 0.37.1 and older lack it: a plugin that calls it sets `requiresCore`
    * to `MIN_CORE_VERSION`.
    *
