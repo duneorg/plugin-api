@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.0.0 (unreleased)
+## 2.0.0 (2026-11-30)
 
 Lets a plugin's own routes identify the editor (duneorg/dune#176). Needs a
 `@dune/core` newer than 0.37.1.
