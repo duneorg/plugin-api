@@ -18,6 +18,9 @@ Lets a plugin's own routes identify the editor (duneorg/dune#176). Needs a
 
 ### Added
 
+- `isMediaFile` and `getMimeType` know office documents, `rtf`, `txt`, `epub`,
+  `ics`, `vcf`, `m4a`, `flac`, `mov`, `vtt` and `srt` (duneorg/dune#185).
+- `SystemConfig.content.extra_media_types`. The helpers do not read it.
 - `PluginRuntime.resolveEditor(req)` and the `PluginEditorResolution` type.
 - `ResponseTransformContext.page.draft`: set on an unpublished page shown to an
   editor (duneorg/dune#178).
