@@ -53,10 +53,10 @@ export interface SystemConfig {
      */
     allow_tsx_format?: string[];
     /**
-     * File types the site serves next to content besides the built-in ones
-     * ({@link isMediaFile} knows only those), as extension to MIME type.
+     * Extensions the site serves next to content, as downloads, besides the
+     * built-in media types ({@link isMediaFile} knows only those).
      */
-    extra_media_types?: Record<string, string>;
+    extra_media_types?: string[];
   };
   languages: LanguageConfig;
   debug: boolean;
