@@ -52,6 +52,11 @@ export interface SystemConfig {
      * `["admin"]`; `[]` disables TSX content).
      */
     allow_tsx_format?: string[];
+    /**
+     * Extensions the site serves next to content, as downloads, besides the
+     * built-in media types ({@link isMediaFile} knows only those).
+     */
+    extra_media_types?: string[];
   };
   languages: LanguageConfig;
   debug: boolean;
