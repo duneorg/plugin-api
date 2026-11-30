@@ -317,8 +317,8 @@ export interface PluginRuntime {
    * `pages.update` with the result's `can()`. Only available while the site is
    * served; during `mount()` and in tools that only bootstrap, it answers 401.
    *
-   * Core 0.37.1 and older lack it: a plugin that calls it sets
-   * `requiresCore: "0.37.2"`.
+   * Core 0.37.1 and older lack it: a plugin that calls it sets `requiresCore`
+   * to `REQUIRED_CORE_VERSION`.
    *
    * @since 1.4.0
    */

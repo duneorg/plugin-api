@@ -177,11 +177,12 @@ export interface DunePlugin {
   description?: string;
   author?: string;
   /**
-   * The oldest `@dune/core` this plugin runs on: the first release that has
-   * everything the plugin uses, written as a literal. Core skips the plugin with
-   * a message on an older core instead of letting it fail at runtime. See
-   * {@link MIN_CORE_VERSION} for why the constant does not track newer
-   * contract versions.
+   * The oldest `@dune/core` this plugin runs on. Set it to
+   * `REQUIRED_CORE_VERSION`, imported from an exactly pinned version of this
+   * package: the number belongs to that version, not to the plugin. Core skips
+   * the plugin with a message on an older core instead of letting it fail at
+   * runtime. (Any version string is accepted, but a plugin has no reason to
+   * invent one.)
    */
   requiresCore?: string;
   /** Lifecycle hook subscriptions, called in registration order. */
