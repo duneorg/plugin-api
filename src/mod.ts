@@ -84,7 +84,7 @@ export { ADMIN_ROLE_RANK, highestAdminRole, type Role } from "./roles.ts";
  * The contract's major.minor version. Bumped with every minor release of this
  * package (a test keeps it in step with `deno.json`).
  */
-export const PLUGIN_API_VERSION = "1.3";
+export const PLUGIN_API_VERSION = "2.0";
 
 /**
  * The oldest `@dune/core` that implements everything in this version of the
@@ -93,23 +93,11 @@ export const PLUGIN_API_VERSION = "1.3";
  * core must provide, and left alone for a release that only adds types, helpers
  * or optional fields.
  *
- * Pin this package to an exact version, e.g. `jsr:@dune/plugin-api@1.4.0`. With
+ * Pin this package to an exact version, e.g. `jsr:@dune/plugin-api@2.0.0`. With
  * a range, a plugin reads the constant of whichever version gets installed, and
  * core may refuse it for something it never uses.
- *
- * @since 1.4.0
  */
-export const REQUIRED_CORE_VERSION = "0.37.2";
-
-/**
- * The 1.3 value of {@link REQUIRED_CORE_VERSION}. Stays `"0.37.0"` for every 1.x
- * release, because published plugins import it through a version range and core
- * would skip them if it rose.
- *
- * @deprecated Pin an exact version and use {@link REQUIRED_CORE_VERSION}.
- * Removal in 2.0.
- */
-export const MIN_CORE_VERSION = "0.37.0";
+export const MIN_CORE_VERSION = "0.37.2";
 export type {
   ContentDiff,
   ContentRevision,

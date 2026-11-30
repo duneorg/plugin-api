@@ -318,9 +318,9 @@ export interface PluginRuntime {
    * served; during `mount()` and in tools that only bootstrap, it answers 401.
    *
    * Core 0.37.1 and older lack it: a plugin that calls it sets `requiresCore`
-   * to `REQUIRED_CORE_VERSION`.
+   * to `MIN_CORE_VERSION`.
    *
-   * @since 1.4.0
+   * @since 2.0.0
    */
   resolveEditor(req: Request): Promise<PluginEditorResolution>;
   /**

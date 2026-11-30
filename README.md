@@ -8,19 +8,19 @@ declarations, and that what a plugin hands in is accepted by core.
 
 ## Using it in a plugin
 
-Pin an exact version, and tell core what that version needs (1.4.0 or later):
+Pin an exact version, and tell core what that version needs (2.0.0 or later):
 
 ```json
-{ "imports": { "@dune/plugin-api": "jsr:@dune/plugin-api@1.4.0" } }
+{ "imports": { "@dune/plugin-api": "jsr:@dune/plugin-api@2.0.0" } }
 ```
 
 ```ts
-import { type DunePlugin, REQUIRED_CORE_VERSION } from "@dune/plugin-api";
+import { type DunePlugin, MIN_CORE_VERSION } from "@dune/plugin-api";
 
 export default {
   name: "my-plugin",
   version: "1.0.0",
-  requiresCore: REQUIRED_CORE_VERSION,
+  requiresCore: MIN_CORE_VERSION,
   hooks: {},
 } satisfies DunePlugin;
 ```

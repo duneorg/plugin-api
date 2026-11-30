@@ -57,7 +57,7 @@ export interface EditorIdentity {
  * What a plugin route learns about its caller from `runtime.resolveEditor()`:
  * the editor and a permission check, or why there is none.
  *
- * @since 1.4.0
+ * @since 2.0.0
  */
 export type PluginEditorResolution =
   | {

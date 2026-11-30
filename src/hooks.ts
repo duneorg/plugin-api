@@ -178,7 +178,7 @@ export interface DunePlugin {
   author?: string;
   /**
    * The oldest `@dune/core` this plugin runs on. Set it to
-   * `REQUIRED_CORE_VERSION`, imported from an exactly pinned version of this
+   * {@link MIN_CORE_VERSION}, imported from an exactly pinned version of this
    * package: the number belongs to that version, not to the plugin. Core skips
    * the plugin with a message on an older core instead of letting it fail at
    * runtime. (Any version string is accepted, but a plugin has no reason to
@@ -246,7 +246,7 @@ export interface ResponseTransformContext {
     /**
      * Set when the page is unpublished and shown to an editor as a draft.
      *
-     * @since 1.4.0
+     * @since 2.0.0
      */
     draft?: boolean;
   } | null;

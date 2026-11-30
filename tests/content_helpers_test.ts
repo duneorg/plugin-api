@@ -11,7 +11,6 @@ import {
   MIN_CORE_VERSION,
   parseContentFilename,
   PLUGIN_API_VERSION,
-  REQUIRED_CORE_VERSION,
   SearchConfigError,
 } from "../src/mod.ts";
 import denoJson from "../deno.json" with { type: "json" };
@@ -93,7 +92,6 @@ Deno.test("PLUGIN_API_VERSION tracks deno.json's major.minor", () => {
   );
 });
 
-Deno.test("the core version constants are readable versions", () => {
-  assertEquals(/^\d+\.\d+\.\d+$/.test(REQUIRED_CORE_VERSION), true);
+Deno.test("MIN_CORE_VERSION is a readable version", () => {
   assertEquals(/^\d+\.\d+\.\d+$/.test(MIN_CORE_VERSION), true);
 });
