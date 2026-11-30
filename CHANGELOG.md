@@ -1,5 +1,30 @@
 # Changelog
 
+## 2.0.0 (unreleased)
+
+Lets a plugin's own routes identify the editor (duneorg/dune#176). Needs a
+`@dune/core` newer than 0.37.1.
+
+### Breaking
+
+- **Pin an exact version** (`jsr:@dune/plugin-api@2.0.0`) and keep setting
+  `requiresCore` to `MIN_CORE_VERSION`, now `"0.37.2"`. With the `^1.x` ranges
+  used until now, a plugin read the constant of whichever version was installed,
+  so raising it would have made core skip published plugins such as
+  `@dune/plugin-admin` 5.0.0. Those ranges never pick up 2.0.0
+  (duneorg/dune#183).
+- `PluginRuntime.resolveEditor(req)` is a new required member: code that builds
+  or mocks a `PluginRuntime` must add it.
+
+### Added
+
+- `isMediaFile` and `getMimeType` know office documents, `rtf`, `txt`, `epub`,
+  `ics`, `vcf`, `m4a`, `flac`, `mov`, `vtt` and `srt` (duneorg/dune#185).
+- `SystemConfig.content.extra_media_types`. The helpers do not read it.
+- `PluginRuntime.resolveEditor(req)` and the `PluginEditorResolution` type.
+- `ResponseTransformContext.page.draft`: set on an unpublished page shown to an
+  editor (duneorg/dune#178).
+
 ## 1.3.0 (2026-11-14)
 
 Closes the gap between a plugin and the core it runs on (duneorg/dune#161).

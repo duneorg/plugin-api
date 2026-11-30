@@ -19,6 +19,7 @@ import type { ContentApi } from "./content-api.ts";
 import type { Submission, SubmissionStatus } from "./forms.ts";
 import type { HistoryEngine } from "./history.ts";
 import type { HookRegistry } from "./hooks.ts";
+import type { PluginEditorResolution } from "./inline-edit.ts";
 import type {
   ContentFormat,
   PageFrontmatter,
@@ -306,6 +307,26 @@ export interface PluginRuntime {
   readonly sections: SectionRegistry;
   /** The authorisation system; absent when authz is not enabled. */
   readonly authz?: PluginAuthz;
+  /**
+   * Who is editing this request, for a plugin route that changes content: a site
+   * login user or the `editor.session` provider's user who holds `pages.update`.
+   * The same decision core makes for the editing bar and inline editing.
+   *
+   * `{ ok: false }` with 401 (nobody signed in) or 403 (not an editor, or a
+   * mutating request that is not same-origin). Check anything beyond
+   * `pages.update` with the result's `can()`. Only available while the site is
+   * served; during `mount()` and in tools that only bootstrap, it answers 401.
+   *
+   * GET, HEAD and OPTIONS requests are not origin-checked. A WebSocket upgrade
+   * is a GET, so a route that authenticates one with this must compare the
+   * `Origin` header with its own host itself.
+   *
+   * Core 0.37.1 and older lack it: a plugin that calls it sets `requiresCore`
+   * to `MIN_CORE_VERSION`.
+   *
+   * @since 2.0.0
+   */
+  resolveEditor(req: Request): Promise<PluginEditorResolution>;
   /**
    * The job scheduler of the serving process; `undefined` until `dune serve`
    * starts it, which happens after `mount()`. A getter: read `runtime.jobs`

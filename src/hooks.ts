@@ -177,11 +177,11 @@ export interface DunePlugin {
   description?: string;
   author?: string;
   /**
-   * The oldest `@dune/core` this plugin runs on. Always set it to
-   * {@link MIN_CORE_VERSION}, imported from this package: the number belongs to
-   * the contract version the plugin was built against, not to the plugin. Core
-   * skips the plugin with a message on an older core instead of letting it fail
-   * at runtime. (Any version string is accepted, but a plugin has no reason to
+   * The oldest `@dune/core` this plugin runs on. Set it to
+   * {@link MIN_CORE_VERSION}, imported from an exactly pinned version of this
+   * package: the number belongs to that version, not to the plugin. Core skips
+   * the plugin with a message on an older core instead of letting it fail at
+   * runtime. (Any version string is accepted, but a plugin has no reason to
    * invent one.)
    */
   requiresCore?: string;
@@ -243,6 +243,12 @@ export interface ResponseTransformContext {
     route: string;
     title: string | null;
     template: string;
+    /**
+     * Set when the page is unpublished and shown to an editor as a draft.
+     *
+     * @since 2.0.0
+     */
+    draft?: boolean;
   } | null;
   /**
    * What plugins provide, as `MountApi.capabilities` offers it: slots such as

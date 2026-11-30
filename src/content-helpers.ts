@@ -36,6 +36,25 @@ const MEDIA_EXTENSIONS = new Set([
   ".json",
   ".csv",
   ".html",
+  ".doc",
+  ".docx",
+  ".xls",
+  ".xlsx",
+  ".ppt",
+  ".pptx",
+  ".odt",
+  ".ods",
+  ".odp",
+  ".rtf",
+  ".txt",
+  ".epub",
+  ".ics",
+  ".vcf",
+  ".m4a",
+  ".flac",
+  ".mov",
+  ".vtt",
+  ".srt",
 ]);
 
 const MIME_TYPES: Record<string, string> = {
@@ -56,6 +75,27 @@ const MIME_TYPES: Record<string, string> = {
   ".json": "application/json",
   ".csv": "text/csv",
   ".html": "text/html",
+  ".doc": "application/msword",
+  ".docx":
+    "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  ".xls": "application/vnd.ms-excel",
+  ".xlsx": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  ".ppt": "application/vnd.ms-powerpoint",
+  ".pptx":
+    "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+  ".odt": "application/vnd.oasis.opendocument.text",
+  ".ods": "application/vnd.oasis.opendocument.spreadsheet",
+  ".odp": "application/vnd.oasis.opendocument.presentation",
+  ".rtf": "application/rtf",
+  ".txt": "text/plain",
+  ".epub": "application/epub+zip",
+  ".ics": "text/calendar",
+  ".vcf": "text/vcard",
+  ".m4a": "audio/mp4",
+  ".flac": "audio/flac",
+  ".mov": "video/quicktime",
+  ".vtt": "text/vtt",
+  ".srt": "application/x-subrip",
 };
 
 /** What a content filename says about the page it holds. */

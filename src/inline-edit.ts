@@ -53,6 +53,21 @@ export interface EditorIdentity {
   source: "site" | "session";
 }
 
+/**
+ * What a plugin route learns about its caller from `runtime.resolveEditor()`:
+ * the editor and a permission check, or why there is none.
+ *
+ * @since 2.0.0
+ */
+export type PluginEditorResolution =
+  | {
+    ok: true;
+    editor: EditorIdentity;
+    /** Whether this editor holds a permission on the site, e.g. `can("pages.create")`. */
+    can(permission: string): Promise<boolean>;
+  }
+  | { ok: false; status: 401 | 403 };
+
 /** What core hands {@link InlineEditManager.handleRequest} besides the request. */
 export interface InlineEditRequestContext {
   /** The editor, already authenticated and checked for `pages.update`. */
