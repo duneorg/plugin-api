@@ -1,6 +1,6 @@
 # Changelog
 
-## 2.1.0 (unreleased)
+## 2.1.0 (2026-12-03)
 
 Additive. Search engines can be updated without a rebuild (duneorg/dune#226).
 
