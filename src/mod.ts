@@ -44,6 +44,7 @@ export type {
 export type {
   FacetCounts,
   InjectedSearchRecord,
+  SearchChanges,
   SearchEngine,
   SearchEngineCreateContext,
   SearchFilter,
@@ -84,7 +85,7 @@ export { ADMIN_ROLE_RANK, highestAdminRole, type Role } from "./roles.ts";
  * The contract's major.minor version. Bumped with every minor release of this
  * package (a test keeps it in step with `deno.json`).
  */
-export const PLUGIN_API_VERSION = "2.0";
+export const PLUGIN_API_VERSION = "2.1";
 
 /**
  * The oldest `@dune/core` that implements everything in this version of the
