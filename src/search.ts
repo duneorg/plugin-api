@@ -66,6 +66,32 @@ export interface SearchOptions {
 /** Value → count map returned by {@link SearchEngine.facetCounts}. */
 export type FacetCounts = Record<string, number>;
 
+/**
+ * What changed since a search engine last indexed, for {@link SearchEngine.update}.
+ *
+ * Core compares the page index and the plugin-injected records with those it last
+ * handed the engine, so only what differs is listed.
+ *
+ * @since 2.1.0
+ */
+export interface SearchChanges {
+  /** The whole current page index (what `rebuild()` would receive). */
+  pages: PageIndex[];
+  /** Pages added, or whose index entry (including its file's modification time) changed. */
+  upsert: PageIndex[];
+  /** Pages that no longer exist. */
+  remove: PageIndex[];
+  /** The plugin-injected records, as {@link SearchEngine.rebuild} would receive them. */
+  injected: {
+    /** Every current record. */
+    all: InjectedSearchRecord[];
+    /** Records added, or whose content changed. */
+    upsert: InjectedSearchRecord[];
+    /** Records that no longer exist. */
+    remove: InjectedSearchRecord[];
+  };
+}
+
 /** Full-text search engine over the Dune content index. Obtain via {@link createSearchEngine}. */
 export interface SearchEngine {
   /** Build the search index (call after content index is ready) */
@@ -90,6 +116,21 @@ export interface SearchEngine {
   facetCounts?(query: string, field: string): Promise<FacetCounts>;
   /** Rebuild index (after content changes) */
   rebuild(pages: PageIndex[]): Promise<void>;
+  /**
+   * Apply a content change to the index without rebuilding it. Optional: core
+   * calls it, instead of `rebuild()`, on an engine that has indexed before and
+   * whose last operation succeeded. An engine without it, or one that is
+   * failing, gets a full `rebuild()`; so does an engine whose `update()` throws,
+   * on core's usual retry.
+   *
+   * `upsert` includes pages that stopped being published: drop them from the
+   * index (a page counts only while `published` and routable). Do not remove a
+   * document that a page in `changes.pages` still needs, such as one that shares
+   * its route.
+   *
+   * @since 2.1.0
+   */
+  update?(changes: SearchChanges): Promise<void>;
   /**
    * Return autocomplete suggestions for a given prefix string.
    *

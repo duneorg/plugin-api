@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.1.0 (unreleased)
+
+Additive. Search engines can be updated without a rebuild (duneorg/dune#226).
+
+- `SearchEngine.update(changes)` (optional) and the `SearchChanges` type: the
+  pages and plugin-injected records added, changed or removed since the engine
+  last indexed. Engines without it keep getting `rebuild()`.
+- `MIN_CORE_VERSION` stays `"0.37.2"`: a core without the call just rebuilds.
+
 ## 2.0.0 (2026-11-30)
 
 Lets a plugin's own routes identify the editor (duneorg/dune#176). Needs a
