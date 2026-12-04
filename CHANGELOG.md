@@ -9,6 +9,9 @@ Adding content from the site itself (duneorg/dune#228).
   `runtime.resolveEditor()` and applies the permission, the author rule, file
   types and size, naming, the page hooks and the rebuild once. Refusals are an
   `AuthoringError` (`isAuthoringError()`), carrying the HTTP status.
+- `InlineEditRequestContext.authoring` (optional) and the `BoundAuthoring` type:
+  the same service with the editor already applied, for an `editor.inline`
+  provider.
 - `authoring` is a new required member of `PluginRuntime`: code that builds or
   mocks a runtime must add it.
 - `MIN_CORE_VERSION` is `"0.37.5"`, the first core that has it. A plugin pinned
