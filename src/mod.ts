@@ -70,6 +70,15 @@ export {
   isDuneError,
   SearchConfigError,
 } from "./errors.ts";
+export { AuthoringError, isAuthoringError } from "./authoring.ts";
+export type {
+  AddedMedia,
+  AuthoringEditor,
+  BoundAuthoring,
+  CreatedPage,
+  NewPageInput,
+  PluginAuthoring,
+} from "./authoring.ts";
 export {
   buildPageTitle,
   type ContentFileInfo,
@@ -85,7 +94,7 @@ export { ADMIN_ROLE_RANK, highestAdminRole, type Role } from "./roles.ts";
  * The contract's major.minor version. Bumped with every minor release of this
  * package (a test keeps it in step with `deno.json`).
  */
-export const PLUGIN_API_VERSION = "2.1";
+export const PLUGIN_API_VERSION = "2.2";
 
 /**
  * The oldest `@dune/core` that implements everything in this version of the
@@ -98,7 +107,7 @@ export const PLUGIN_API_VERSION = "2.1";
  * a range, a plugin reads the constant of whichever version gets installed, and
  * core may refuse it for something it never uses.
  */
-export const MIN_CORE_VERSION = "0.37.2";
+export const MIN_CORE_VERSION = "0.37.5";
 export type {
   ContentDiff,
   ContentRevision,

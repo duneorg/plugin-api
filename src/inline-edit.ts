@@ -14,6 +14,8 @@
  * plugin's concern; core treats them as opaque.
  */
 
+import type { BoundAuthoring } from "./authoring.ts";
+
 // ── Presence ──────────────────────────────────────────────────────────────────
 
 /** Active editor info returned by {@link InlineEditManager.getPresence}. */
@@ -82,6 +84,14 @@ export interface InlineEditRequestContext {
    * this site. Lets a handler apply its own ownership rules.
    */
   pageFrontmatter(sourcePath: string): Promise<Record<string, unknown> | null>;
+  /**
+   * Add pages and files as this editor: the runtime's `authoring` service with
+   * the editor already applied. Absent on a core older than the one that has
+   * `PluginRuntime.authoring`.
+   *
+   * @since 2.2.0
+   */
+  authoring?: BoundAuthoring;
 }
 
 // ── Manager ───────────────────────────────────────────────────────────────────
