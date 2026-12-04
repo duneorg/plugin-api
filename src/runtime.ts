@@ -12,6 +12,7 @@
  * @module
  */
 
+import type { PluginAuthoring } from "./authoring.ts";
 import type { PluginAuthz } from "./authz.ts";
 import type { BlueprintField, BlueprintMap } from "./blueprints.ts";
 import type { DuneConfig, SiteConfig } from "./config.ts";
@@ -307,6 +308,13 @@ export interface PluginRuntime {
   readonly sections: SectionRegistry;
   /** The authorisation system; absent when authz is not enabled. */
   readonly authz?: PluginAuthz;
+  /**
+   * Add pages and files on behalf of an editor: create a page, publish it, store or
+   * remove a file, or run a write of your own. See {@link PluginAuthoring}.
+   *
+   * @since 2.2.0
+   */
+  readonly authoring: PluginAuthoring;
   /**
    * Who is editing this request, for a plugin route that changes content: a site
    * login user or the `editor.session` provider's user who holds `pages.update`.

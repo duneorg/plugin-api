@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.2.0 (unreleased)
+
+Adding content from the site itself (duneorg/dune#228).
+
+- `PluginRuntime.authoring` and the `PluginAuthoring` type: `createPage`,
+  `setPublished`, `addMedia`, `removeMedia` and `run`. Each takes the result of
+  `runtime.resolveEditor()` and applies the permission, the author rule, file
+  types and size, naming, the page hooks and the rebuild once. Refusals are an
+  `AuthoringError` (`isAuthoringError()`), carrying the HTTP status.
+- `authoring` is a new required member of `PluginRuntime`: code that builds or
+  mocks a runtime must add it.
+- `MIN_CORE_VERSION` is `"0.37.5"`, the first core that has it. A plugin pinned
+  to 2.2.0 therefore needs that core.
+
 ## 2.1.0 (2026-12-03)
 
 Additive. Search engines can be updated without a rebuild (duneorg/dune#226).
