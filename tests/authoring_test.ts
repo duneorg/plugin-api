@@ -1,4 +1,4 @@
-import { assertEquals } from "@std/assert";
+import { assertEquals } from "jsr:@std/assert@^1";
 import { AuthoringError, isAuthoringError } from "../src/mod.ts";
 
 Deno.test("isAuthoringError recognises the error, and one made by another copy of the package", () => {
